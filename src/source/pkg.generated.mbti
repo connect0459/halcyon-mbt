@@ -1,0 +1,43 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "connect0459/halcyon/source"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub suberror FetchError {
+  NotFound(String)
+  Failed(String)
+}
+
+// Types and methods
+pub struct MemoryDiskStore {
+  // private fields
+}
+pub fn MemoryDiskStore::new() -> Self
+pub impl DiskStore for MemoryDiskStore
+
+pub struct MemoryFetcher {
+  // private fields
+}
+pub fn MemoryFetcher::add(Self, String, Bytes) -> Unit
+pub fn MemoryFetcher::new() -> Self
+pub fn MemoryFetcher::request_count(Self) -> Int32
+pub impl Fetcher for MemoryFetcher
+
+// Type aliases
+
+// Traits
+pub(open) trait DiskStore {
+  async fn read(Self, String) -> Bytes?
+  async fn write(Self, String, Bytes) -> Unit
+  async fn remove(Self, String) -> Unit
+}
+
+pub(open) trait Fetcher {
+  async fn fetch(Self, String) -> Bytes raise FetchError
+}

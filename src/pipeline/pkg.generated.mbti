@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "connect0459/halcyon/pipeline"
+
+import {
+  "connect0459/halcyon/cache",
+  "connect0459/halcyon/decode",
+  "connect0459/halcyon/image",
+  "connect0459/halcyon/process",
+  "connect0459/halcyon/source",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+#derive(@debug.Debug)
+pub suberror LoadError {
+  Fetch(@source.FetchError)
+  Decode(@decode.DecodeError)
+  Process(@image.ImageError)
+  UnsupportedFormat(@image.ImageFormat)
+}
+
+// Types and methods
+pub struct ImagePipeline {
+  // private fields
+}
+pub async fn ImagePipeline::load(Self, String, processor? : &@process.ImageProcessor) -> @image.PixelBuffer
+pub fn ImagePipeline::new(&@source.Fetcher, &@source.DiskStore, @cache.MemoryCache, Array[&@decode.ImageDecoder]) -> Self
+
+// Type aliases
+
+// Traits

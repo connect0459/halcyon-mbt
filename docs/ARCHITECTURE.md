@@ -13,7 +13,7 @@ connect0459/halcyon/image              no deps                     PixelBuffer, 
         │
         ├── connect0459/halcyon/process         deps: @image            ImageProcessor trait, Resize / Crop / Compose
         ├── connect0459/halcyon/cache           deps: @image            MemoryCache (LRU, cost, TTL), injected Clock
-        └── connect0459/halcyon/source          deps: @image            Fetcher / DiskStore traits (abstract only)
+        └── connect0459/halcyon/source          deps: @image            Fetcher / DiskStore traits, in-memory implementations
 
 connect0459/halcyon/pipeline           deps: all of the above          Keyer → memory → Fetcher → disk → decode → process
 connect0459/halcyon                    facade                          public re-exports
@@ -32,6 +32,6 @@ connect0459/halcyon                    facade                          public re
 
 ## Layer boundaries
 
-- `source` defines `Fetcher` and `DiskStore` as abstract types only. HTTP and file system implementations are separate packages per target, so the core stays pure and runs on all four backends.
+- `source` defines `Fetcher` and `DiskStore` as `async fn` traits, with in-memory implementations only. HTTP and file system implementations are separate packages per target, so the core stays pure and compiles on all four backends. `moonbitlang/async` does not support `wasm-gc`, so asynchronous tests run on `js`, `wasm`, and `native`.
 - `pipeline` depends on abstractions, never on a concrete decoder or store.
 - Time is injected through a `Clock` abstraction so cache expiry is testable without sleeping.
