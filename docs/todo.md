@@ -1,6 +1,6 @@
 # todo - halcyon
 
-Current state: **phase 4 in progress** (core pipeline done; per-target implementations remain).
+Current state: **phase 4 complete** (no file system `DiskStore` on `js` yet).
 
 ---
 
@@ -24,9 +24,16 @@ Each phase follows Red → Green → Refactor.
 - [x] **Phase 1 — Pure logic**: `image`, `process`, `cache`
 - [x] **Phase 2 — PNG**: `internal/inflate`, `decode`, `decode/png`, with PngSuite-based fixtures
 - [x] **Phase 3 — JPEG**: baseline, then progressive
-- [ ] **Phase 4 — Pipeline and I/O**
-  - [x] `source` (traits, in-memory implementations) and `pipeline`
-  - [ ] per-target `Fetcher` / `DiskStore` implementations
+- [x] **Phase 4 — Pipeline and I/O**: `source`, `pipeline`, `source/net` (`native`, `wasm`, `js`), `source/file` (`native`, `wasm`)
+
+---
+
+## Backlog
+
+- [ ] `DiskStore` for `js` (`moonbitlang/async/fs` does not support it)
+- [ ] HTTP and file system implementations for `wasm-gc` (blocked on `moonbitlang/async`)
+- [ ] Follow redirects in `HttpFetcher`
+- [ ] Facade package `connect0459/halcyon` re-exporting the public API
 
 ---
 
