@@ -32,7 +32,6 @@ Each phase follows Red → Green → Refactor.
 
 - [ ] `DiskStore` for `js` (`moonbitlang/async/fs` does not support it)
 - [ ] HTTP and file system implementations for `wasm-gc` (blocked on `moonbitlang/async`)
-- [ ] Facade package `connect0459/halcyon` re-exporting the public API
 
 ---
 
