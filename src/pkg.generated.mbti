@@ -1,0 +1,73 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "connect0459/halcyon"
+
+import {
+  "connect0459/halcyon/cache",
+  "connect0459/halcyon/decode",
+  "connect0459/halcyon/decode/jpeg",
+  "connect0459/halcyon/decode/png",
+  "connect0459/halcyon/image",
+  "connect0459/halcyon/pipeline",
+  "connect0459/halcyon/process",
+  "connect0459/halcyon/source",
+}
+
+// Values
+pub fn detect_format(Bytes) -> @image.ImageFormat?
+
+pub fn[P : @process.ImageProcessor] key_for(String, P) -> @image.ImageKey
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @process {type Compose}
+
+pub using @process {type Crop}
+
+pub using @decode {type DecodeError}
+
+pub using @decode {type DecodeLimits}
+
+pub using @source {type FetchError}
+
+pub using @image {type ImageError}
+
+pub using @image {type ImageFormat}
+
+pub using @image {type ImageKey}
+
+pub using @pipeline {type ImagePipeline}
+
+pub using @jpeg {type JpegDecoder}
+
+pub using @pipeline {type LoadError}
+
+pub using @cache {type ManualClock}
+
+pub using @cache {type MemoryCache}
+
+pub using @source {type MemoryDiskStore}
+
+pub using @source {type MemoryFetcher}
+
+pub using @image {type PixelBuffer}
+
+pub using @png {type PngDecoder}
+
+pub using @process {type Resize}
+
+pub using @image {type Rgba}
+
+pub using @cache {trait Clock}
+
+pub using @source {trait DiskStore}
+
+pub using @source {trait Fetcher}
+
+pub using @decode {trait ImageDecoder}
+
+pub using @process {trait ImageProcessor}
+
+// Traits
