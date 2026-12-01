@@ -1,6 +1,6 @@
 ///|
 #derive(Eq, Debug)
-pub suberror FetchError {
+pub(all) suberror FetchError {
   NotFound(String)
   Failed(String)
 }

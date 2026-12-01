@@ -1,0 +1,17 @@
+import {
+  "connect0459/halcyon/source",
+  "moonbitlang/async",
+  "moonbitlang/async/http",
+}
+
+import {
+  "moonbitlang/async/socket",
+} for "test"
+
+options(
+  warnings: "-unused_package",
+  targets: {
+    "http_fetcher.mbt": [ "native", "js", "wasm" ],
+    "http_fetcher_test.mbt": [ "native", "wasm" ],
+  },
+)

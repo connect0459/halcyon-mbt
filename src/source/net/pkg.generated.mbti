@@ -1,0 +1,20 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "connect0459/halcyon/source/net"
+
+import {
+  "connect0459/halcyon/source",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct HttpFetcher {
+}
+pub fn HttpFetcher::new() -> Self
+pub impl @source.Fetcher for HttpFetcher
+
+// Type aliases
+
+// Traits

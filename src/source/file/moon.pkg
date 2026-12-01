@@ -1,0 +1,17 @@
+import {
+  "connect0459/halcyon/source",
+  "moonbitlang/async/fs",
+  "moonbitlang/core/encoding/utf8",
+}
+
+import {
+  "moonbitlang/async",
+} for "test"
+
+options(
+  warnings: "-unused_package",
+  targets: {
+    "file_disk_store.mbt": [ "native", "wasm" ],
+    "file_disk_store_test.mbt": [ "native", "wasm" ],
+  },
+)
