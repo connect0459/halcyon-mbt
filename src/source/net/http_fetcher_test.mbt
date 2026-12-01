@@ -14,6 +14,33 @@ async fn with_server(body : async (String) -> Unit) -> Unit {
             conn.write(b"abc")
             conn.end_response()
           }
+          "/moved" => {
+            conn.send_response(301, "Moved Permanently", extra_headers={
+              "Location": "/image",
+              "Content-Length": "0",
+            })
+            conn.end_response()
+          }
+          "/moved-twice" => {
+            conn.send_response(302, "Found", extra_headers={
+              "Location": "/moved",
+              "Content-Length": "0",
+            })
+            conn.end_response()
+          }
+          "/loop" => {
+            conn.send_response(302, "Found", extra_headers={
+              "Location": "/loop",
+              "Content-Length": "0",
+            })
+            conn.end_response()
+          }
+          "/no-location" => {
+            conn.send_response(302, "Found", extra_headers={
+              "Content-Length": "0",
+            })
+            conn.end_response()
+          }
           "/missing" => {
             conn.send_response(404, "Not Found", extra_headers={
               "Content-Length": "0",
@@ -77,4 +104,62 @@ async test "an unreachable server is reported as a failure" {
   } noraise {
     _ => fail("an unreachable server should not be fetched")
   }
+}
+
+///|
+async test "a redirect is followed to the final body" {
+  with_server(async fn(base) {
+    let fetcher = @net.HttpFetcher::new()
+    assert_eq(@source.Fetcher::fetch(fetcher, base + "/moved"), b"abc")
+  })
+}
+
+///|
+async test "consecutive redirects are followed" {
+  with_server(async fn(base) {
+    let fetcher = @net.HttpFetcher::new()
+    assert_eq(@source.Fetcher::fetch(fetcher, base + "/moved-twice"), b"abc")
+  })
+}
+
+///|
+async test "a redirect chain longer than the limit is reported as a failure" {
+  with_server(async fn(base) {
+    let fetcher = @net.HttpFetcher::new(max_redirects=2)
+    try @source.Fetcher::fetch(fetcher, base + "/loop") catch {
+      @source.FetchError::Failed(reason) =>
+        assert_eq(reason, "too many redirects")
+      e => fail("unexpected error: \{repr(e)}")
+    } noraise {
+      _ => fail("a redirect loop should not be fetched")
+    }
+  })
+}
+
+///|
+async test "a redirect without a location is reported as a failure" {
+  with_server(async fn(base) {
+    let fetcher = @net.HttpFetcher::new()
+    try @source.Fetcher::fetch(fetcher, base + "/no-location") catch {
+      @source.FetchError::Failed(reason) =>
+        assert_eq(reason, "HTTP 302 Found without a Location header")
+      e => fail("unexpected error: \{repr(e)}")
+    } noraise {
+      _ => fail("a redirect without a location should not be fetched")
+    }
+  })
+}
+
+///|
+async test "redirects are not followed when the limit is zero" {
+  with_server(async fn(base) {
+    let fetcher = @net.HttpFetcher::new(max_redirects=0)
+    try @source.Fetcher::fetch(fetcher, base + "/moved") catch {
+      @source.FetchError::Failed(reason) =>
+        assert_eq(reason, "too many redirects")
+      e => fail("unexpected error: \{repr(e)}")
+    } noraise {
+      _ => fail("a redirect should not be followed")
+    }
+  })
 }

@@ -12,6 +12,8 @@ options(
   warnings: "-unused_package",
   targets: {
     "http_fetcher.mbt": [ "native", "js", "wasm" ],
+    "location.mbt": [ "native", "js", "wasm" ],
+    "location_wbtest.mbt": [ "native", "js", "wasm" ],
     "http_fetcher_test.mbt": [ "native", "wasm" ],
   },
 )

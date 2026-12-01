@@ -4,14 +4,13 @@ A `Fetcher` that retrieves images over HTTP(S) with `moonbitlang/async/http`.
 
 | Item | Purpose |
 | :--- | :--- |
-| `HttpFetcher::new()` | Fetches a URL with a `GET` request. |
+| `HttpFetcher::new(max_redirects?)` | Fetches a URL with a `GET` request, following up to `max_redirects` redirects (default 5). |
 
 | Response | Result |
 | :--- | :--- |
 | 2xx | The response body. |
+| 301, 302, 303, 307, 308 | The redirect target is fetched. A missing `Location` header, or more redirects than `max_redirects`, is a `FetchError::Failed`. |
 | 404 | `FetchError::NotFound(url)` |
 | anything else, or a connection failure | `FetchError::Failed(reason)` |
-
-Redirects are not followed.
 
 Available on `native`, `wasm`, and `js`. The package is empty on `wasm-gc`. Tests start a local server and therefore run on `native` and `wasm` only.

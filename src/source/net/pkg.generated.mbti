@@ -11,8 +11,9 @@ import {
 
 // Types and methods
 pub struct HttpFetcher {
+  // private fields
 }
-pub fn HttpFetcher::new() -> Self
+pub fn HttpFetcher::new(max_redirects? : Int32) -> Self
 pub impl @source.Fetcher for HttpFetcher
 
 // Type aliases
