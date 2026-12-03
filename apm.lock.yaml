@@ -1,19 +1,19 @@
 lockfile_version: '4'
-apm_version: 0.39.0
+apm_version: 0.39.3
 manifest_targets: []
 dependencies:
 - repo_url: moonbitlang/skills
   name: moonbit-skills
   host: github.com
-  resolved_commit: 8b9f1bad14bc62560dbe3537855379e561a4e066
-  resolved_ref: 8b9f1bad14bc62560dbe3537855379e561a4e066
-  version: 8b9f1ba
+  resolved_commit: cc5435cb236fb92b144ccd46773adfe5502a42c6
+  resolved_ref: cc5435cb236fb92b144ccd46773adfe5502a42c6
+  version: cc5435c
   package_type: marketplace_plugin
-  content_hash: sha256:cbcfd91a2bfe122bbaa76c8443874df795aac811cf051c13d0e24ae53eb24a7e
+  content_hash: sha256:2005f187194e0df516a7c837961c37fb49794889cf2093a5d007d2223eb88e19
   native_plugin:
     name: moonbit-skills
     root: .agents/plugins/moonbit-skills
-    fingerprint: sha256:229452e3be9f0a906c4ab22acaa8eb96d82873ca472fef34e4d0c0d481975c00
+    fingerprint: sha256:ee8bea53ef1eecd1efada37b1423f79b6db8cb2e10e1ea56f8336401a7ef7b83
     marketplace:
       name: apm-p-3c598730
       path: ./.agents/plugins
