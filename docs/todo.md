@@ -41,4 +41,4 @@ Each phase follows Red → Green → Refactor.
 - [x] Run `apm install` to generate `apm.lock.yaml` and deploy agent skills
 - [x] Create the GitHub repository and configure branch protection on the `gate` job
 - [x] Configure the `MOONCAKES_CREDENTIALS` secret before the first release
-- [ ] Tag `v0.1.0` after the release preparation is merged
+- [x] Tag `v0.1.0` after the release preparation is merged
