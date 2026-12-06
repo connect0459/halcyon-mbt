@@ -60,6 +60,8 @@ pub using @process {type Resize}
 
 pub using @image {type Rgba}
 
+pub using @cache {type SystemClock}
+
 pub using @cache {trait Clock}
 
 pub using @source {trait DiskStore}

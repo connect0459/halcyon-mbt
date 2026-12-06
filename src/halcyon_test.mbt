@@ -44,3 +44,9 @@ test "the facade exposes every error type" {
     @halcyon.ImageError::InvalidDimensions(0, 0),
   ]
 }
+
+///|
+test "the system clock is available from the facade package" {
+  let clock = @halcyon.SystemClock::new()
+  assert_true(@halcyon.Clock::now_millis(clock) > 0L)
+}

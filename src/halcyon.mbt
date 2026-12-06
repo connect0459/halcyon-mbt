@@ -31,7 +31,12 @@ pub using @process {
 }
 
 ///|
-pub using @cache {type ManualClock, type MemoryCache, trait Clock}
+pub using @cache {
+  type ManualClock,
+  type MemoryCache,
+  type SystemClock,
+  trait Clock,
+}
 
 ///|
 pub using @source {

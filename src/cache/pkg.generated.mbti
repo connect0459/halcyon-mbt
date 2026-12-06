@@ -28,6 +28,11 @@ pub fn MemoryCache::remove(Self, @image.ImageKey) -> Unit
 pub fn MemoryCache::set(Self, @image.ImageKey, @image.PixelBuffer) -> Unit
 pub fn MemoryCache::total_cost(Self) -> Int32
 
+pub struct SystemClock {
+}
+pub fn SystemClock::new() -> Self
+pub impl Clock for SystemClock
+
 // Type aliases
 
 // Traits
