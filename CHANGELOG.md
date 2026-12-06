@@ -22,4 +22,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-[Unreleased]: <https://github.com/connect0459/halcyon-mbt/commits/main>
+## [0.1.0] - 2026-12-06
+
+### Added
+
+- `image`, `process`, and `cache` packages: pixel buffers, image formats, identity-based cache keys, composable processors, and a memory cache with `SystemClock` and `ManualClock`
+- `internal/inflate` and `decode/png`: a pure MoonBit DEFLATE decompressor and PNG decoder
+- `decode/jpeg`: a pure MoonBit baseline and progressive JPEG decoder that matches libjpeg-turbo output exactly
+- `decode`: the decoder trait, format detection, and decoding limits
+- `source` and `pipeline`: `Fetcher` / `DiskStore` abstractions with in-memory implementations, and `ImagePipeline`
+- `source/net`: `HttpFetcher` with redirect following (`native`, `wasm`, `js`)
+- `source/file`: `FileDiskStore` (`native`, `wasm`)
+- The root package re-exporting the pure, all-backend API
+
+[Unreleased]: <https://github.com/connect0459/halcyon-mbt/compare/v0.1.0...HEAD>
+[0.1.0]: <https://github.com/connect0459/halcyon-mbt/releases/tag/v0.1.0>
