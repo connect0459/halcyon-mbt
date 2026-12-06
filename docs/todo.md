@@ -38,6 +38,7 @@ Each phase follows Red → Green → Refactor.
 ## Infrastructure
 
 - [x] Community standard docs, `AGENTS.md` / `CLAUDE.md`, pre-commit, CI, publish workflows replicated from `urllib-mbt`
-- [ ] Run `apm install` to generate `apm.lock.yaml` and deploy agent skills
-- [ ] Create the GitHub repository and configure branch protection on the `gate` job
-- [ ] Configure the `MOONCAKES_CREDENTIALS` secret before the first release
+- [x] Run `apm install` to generate `apm.lock.yaml` and deploy agent skills
+- [x] Create the GitHub repository and configure branch protection on the `gate` job
+- [x] Configure the `MOONCAKES_CREDENTIALS` secret before the first release
+- [ ] Tag `v0.1.0` after the release preparation is merged
