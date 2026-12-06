@@ -22,3 +22,16 @@ pub fn ManualClock::advance(self : ManualClock, millis : Int64) -> Unit {
 pub impl Clock for ManualClock with fn now_millis(self) {
   self.now
 }
+
+///|
+pub struct SystemClock {}
+
+///|
+pub fn SystemClock::new() -> SystemClock {
+  SystemClock::{ }
+}
+
+///|
+pub impl Clock for SystemClock with fn now_millis(_self) {
+  @env.now().reinterpret_as_int64()
+}
