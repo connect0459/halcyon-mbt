@@ -1,7 +1,5 @@
 # Architecture Overview
 
-This document gives agents and new contributors a fast, accurate picture of halcyon. Update it as the codebase evolves.
-
 halcyon is an image loading library for MoonBit in the spirit of Kingfisher, built from small packages. Display is out of scope. PNG and JPEG decoders are implemented in this repository with no codec dependency.
 
 ## 1. Project Structure
@@ -18,7 +16,7 @@ halcyon-mbt/
 │   ├── source/     # Fetcher / DiskStore traits, in-memory implementations
 │   │   ├── net/    # HttpFetcher
 │   │   └── file/   # FileDiskStore
-│   ├── pipeline/   # Keyer → memory → Fetcher → disk → decode → process
+│   ├── pipeline/   # ImageKey → memory → Fetcher → disk → decode → process
 │   ├── internal/inflate/  # DEFLATE / zlib decompression, hidden from consumers
 │   └── halcyon.mbt        # Facade: public re-exports
 ├── testdata/       # Fixed fixtures (png, jpeg) with recorded provenance
@@ -47,7 +45,7 @@ connect0459/halcyon/image              no deps                     PixelBuffer, 
                   ├── connect0459/halcyon/source/net    deps: @source   HttpFetcher       [native, wasm, js]
                   └── connect0459/halcyon/source/file   deps: @source   FileDiskStore     [native, wasm]
 
-connect0459/halcyon/pipeline           deps: all of the above          Keyer → memory → Fetcher → disk → decode → process
+connect0459/halcyon/pipeline           deps: all of the above          ImageKey → memory → Fetcher → disk → decode → process
 connect0459/halcyon                    facade                          public re-exports
 ```
 
@@ -93,7 +91,7 @@ Each package's role is listed in the package graph in section 2. Cross-cutting d
 
 - **Distribution**: published to mooncakes as `connect0459/halcyon` by `.github/workflows/publish.yml`, after verifying that the tag matches the module version and running `moon check` and `moon test` on all targets.
 - **Targets**: `js`, `wasm`, `wasm-gc` and `native`.
-- **CI/CD**: GitHub Actions (`.github/workflows/ci.yml`) runs formatting, `moon check --deny-warn` and `moon test` on every target. `publish-dry-run.yml` rehearses the release.
+- **CI/CD**: GitHub Actions (`.github/workflows/ci.yml`) checks formatting, runs `moon check --deny-warn --target all`, verifies that generated interfaces (`moon info`) are current and runs `moon test --target all`. `publish-dry-run.yml` rehearses the release.
 - **Monitoring and logging**: not applicable.
 
 ## 7. Security Considerations
@@ -107,7 +105,7 @@ Each package's role is listed in the package graph in section 2. Cross-cutting d
 - **Local setup**: `just setup` runs `moon update` and installs the pre-commit hooks. See `CONTRIBUTING.md`.
 - **Testing**: expectations come from fixed fixtures under `testdata/`. Each fixture records its provenance. For JPEG, the reference is libjpeg-turbo with the `islow` DCT, fancy upsampling and no block smoothing, and the allowed per-channel difference is zero. `just test-target <target>` runs one target.
 - **Coverage**: the goal is every reachable line (`just coverage`). Provably unreachable lines are documented.
-- **Code quality**: `moon fmt --check` and `moon check --deny-warn`. `just verify` runs everything CI runs.
+- **Code quality**: `moon fmt --check`, `moon check --deny-warn` on every target, and a check that `moon info` leaves the generated interfaces unchanged. `just verify` covers formatting and every target; the interface check runs in CI only.
 
 ## 9. Future Considerations / Roadmap
 
