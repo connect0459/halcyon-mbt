@@ -1,9 +1,16 @@
 ///|
+/// A PNG decoder with no codec dependency; its output is always 8-bit RGBA.
+///
+/// It reads every color type and bit depth, Adam7 interlacing, palettes and
+/// `tRNS` transparency. Gamma, color profiles and other ancillary chunks are
+/// ignored.
 pub struct PngDecoder {
   priv limits : @decode.DecodeLimits
 }
 
 ///|
+/// A decoder bound by `limits`, or by `DecodeLimits::default` when none is
+/// given.
 pub fn PngDecoder::new(limits? : @decode.DecodeLimits) -> PngDecoder {
   { limits: limits.unwrap_or(@decode.DecodeLimits::default()), }
 }
@@ -370,11 +377,18 @@ fn decode_pixels(chunks : Chunks) -> Array[Byte] raise @decode.DecodeError {
 }
 
 ///|
+/// The format read: `Png`.
 pub impl @decode.ImageDecoder for PngDecoder with fn format(_self) {
   Png
 }
 
 ///|
+/// Decode a PNG file into 8-bit RGBA pixels.
+///
+/// Chunk checksums are verified. Raises `DecodeError` for data that is
+/// truncated, malformed or over the limits, and `Unsupported` for a critical
+/// chunk it does not know or a compression, filter or interlace method it does
+/// not implement.
 pub fn PngDecoder::decode(
   self : PngDecoder,
   data : Bytes,

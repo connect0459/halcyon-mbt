@@ -7,6 +7,11 @@ priv struct Entry {
 }
 
 ///|
+/// A cache of decoded images held in memory, bounded by their size in bytes.
+///
+/// When the total size passes the bound, the entry used least recently is
+/// dropped first. An entry can also expire after a time to live, measured by
+/// the clock the cache was built with.
 pub struct MemoryCache {
   priv clock : &Clock
   priv max_cost : Int32
@@ -17,6 +22,10 @@ pub struct MemoryCache {
 }
 
 ///|
+/// A cache holding at most `max_cost` bytes of pixel data.
+///
+/// `ttl_millis` is how long an entry stays valid after it is stored; without it
+/// entries never expire. An image larger than `max_cost` is never stored.
 pub fn MemoryCache::new(
   clock : &Clock,
   max_cost : Int32,
@@ -26,11 +35,13 @@ pub fn MemoryCache::new(
 }
 
 ///|
+/// The bytes of pixel data held now.
 pub fn MemoryCache::total_cost(self : MemoryCache) -> Int32 {
   self.total_cost
 }
 
 ///|
+/// The number of images held now.
 pub fn MemoryCache::count(self : MemoryCache) -> Int32 {
   self.entries.length()
 }
@@ -50,6 +61,7 @@ fn MemoryCache::next_tick(self : MemoryCache) -> Int32 {
 }
 
 ///|
+/// Drop the entry for `key`, if there is one.
 pub fn MemoryCache::remove(self : MemoryCache, key : @image.ImageKey) -> Unit {
   match self.entries.get(key) {
     Some(entry) => {
@@ -61,12 +73,17 @@ pub fn MemoryCache::remove(self : MemoryCache, key : @image.ImageKey) -> Unit {
 }
 
 ///|
+/// Drop every entry.
 pub fn MemoryCache::clear(self : MemoryCache) -> Unit {
   self.entries.clear()
   self.total_cost = 0
 }
 
 ///|
+/// The image stored under `key`, or `None` if it is absent or has expired.
+///
+/// A hit counts as a use, so the entry becomes the last one to be evicted. An
+/// expired entry is dropped as it is found.
 pub fn MemoryCache::get(
   self : MemoryCache,
   key : @image.ImageKey,
@@ -85,6 +102,11 @@ pub fn MemoryCache::get(
 }
 
 ///|
+/// Store `value` under `key`, replacing any earlier entry for it.
+///
+/// Older entries are evicted, least recently used first, until the total fits.
+/// An image larger than the whole bound is left out, and the entry it would
+/// have replaced is gone either way.
 pub fn MemoryCache::set(
   self : MemoryCache,
   key : @image.ImageKey,

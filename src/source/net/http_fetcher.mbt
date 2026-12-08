@@ -1,9 +1,11 @@
 ///|
+/// A fetcher that reads a location over HTTP with a GET, following redirects.
 pub struct HttpFetcher {
   priv max_redirects : Int32
 }
 
 ///|
+/// A fetcher that follows at most `max_redirects` redirects (5 by default).
 pub fn HttpFetcher::new(max_redirects~ : Int32 = 5) -> HttpFetcher {
   HttpFetcher::{ max_redirects, }
 }
@@ -14,6 +16,11 @@ fn is_redirect(code : Int32) -> Bool {
 }
 
 ///|
+/// The body of a successful response.
+///
+/// A 404 raises `NotFound`, holding the location that was asked for even when a
+/// redirect led elsewhere. A redirect without a `Location` header, one past
+/// `max_redirects`, any other status and any transport error raise `Failed`.
 pub impl @source.Fetcher for HttpFetcher with fn fetch(self, url) {
   let mut current = url
   let mut redirects = 0
