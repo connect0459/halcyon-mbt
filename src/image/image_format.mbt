@@ -1,4 +1,5 @@
 ///|
+/// The encoded formats this library can recognize.
 #derive(Eq, Hash, Debug)
 pub(all) enum ImageFormat {
   Png

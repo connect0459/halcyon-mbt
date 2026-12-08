@@ -1,4 +1,5 @@
 ///|
+/// A processor that cuts out a rectangle.
 pub struct Crop {
   priv x : Int32
   priv y : Int32
@@ -7,16 +8,23 @@ pub struct Crop {
 }
 
 ///|
+/// A crop of `width` by `height` pixels whose top left corner is at column `x`,
+/// row `y`.
 pub fn Crop::new(x : Int32, y : Int32, width : Int32, height : Int32) -> Crop {
   { x, y, width, height, }
 }
 
 ///|
+/// Of the form `crop(x,y,widthxheight)`.
 pub impl ImageProcessor for Crop with fn identifier(self) {
   "crop(\{self.x},\{self.y},\{self.width}x\{self.height})"
 }
 
 ///|
+/// Cut out the rectangle.
+///
+/// Raises `InvalidDimensions` unless both sides are positive, and
+/// `RegionOutOfBounds` if the rectangle is not wholly inside the source.
 pub impl ImageProcessor for Crop with fn process(self, source) {
   if self.width <= 0 || self.height <= 0 {
     raise @image.ImageError::InvalidDimensions(self.width, self.height)

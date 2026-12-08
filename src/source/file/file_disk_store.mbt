@@ -1,9 +1,18 @@
 ///|
+/// A disk store that keeps one file per key in a directory.
+///
+/// A key is written into a file name with every byte outside `[A-Za-z0-9._-]`
+/// percent-encoded, and a long name is cut short and given a hash of the whole
+/// key, so a location such as a URL maps to a name the file system accepts.
+///
+/// Keys are not checked beyond that: `.` and `..` name directories, and a key
+/// ending in `.part` can collide with the temporary file of another key.
 pub struct FileDiskStore {
   priv directory : String
 }
 
 ///|
+/// A store under `directory`, which is created on the first write.
 pub fn FileDiskStore::new(directory : String) -> FileDiskStore {
   { directory, }
 }
@@ -56,6 +65,7 @@ fn FileDiskStore::path(self : FileDiskStore, key : String) -> String {
 }
 
 ///|
+/// The file's bytes, or `None` if there is no file for the key.
 pub impl @source.DiskStore for FileDiskStore with fn read(self, key) {
   let path = self.path(key)
   if @fs.exists(path) {
@@ -66,6 +76,8 @@ pub impl @source.DiskStore for FileDiskStore with fn read(self, key) {
 }
 
 ///|
+/// Write the file through a temporary name and rename it into place, so a
+/// reader never sees a half-written file.
 pub impl @source.DiskStore for FileDiskStore with fn write(self, key, data) {
   @fs.mkdir(self.directory, recursive=true, allow_exist=true)
   let path = self.path(key)
@@ -75,6 +87,7 @@ pub impl @source.DiskStore for FileDiskStore with fn write(self, key, data) {
 }
 
 ///|
+/// Delete the file, if there is one.
 pub impl @source.DiskStore for FileDiskStore with fn remove(self, key) {
   @fs.remove(self.path(key), allow_missing=true)
 }

@@ -1,9 +1,17 @@
 ///|
+/// A JPEG decoder with no codec dependency; its output is always 8-bit RGBA.
+///
+/// It reads baseline and progressive Huffman-coded files of 8-bit gray, YCbCr
+/// or RGB samples. Anything else, such as arithmetic coding, lossless or
+/// hierarchical processes, 12-bit samples or four components, is refused as
+/// `Unsupported`.
 pub struct JpegDecoder {
   priv limits : @decode.DecodeLimits
 }
 
 ///|
+/// A decoder bound by `limits`, or by `DecodeLimits::default` when none is
+/// given.
 pub fn JpegDecoder::new(limits? : @decode.DecodeLimits) -> JpegDecoder {
   { limits: limits.unwrap_or(@decode.DecodeLimits::default()), }
 }
@@ -296,6 +304,11 @@ fn to_pixels(
 }
 
 ///|
+/// Decode a JPEG file into 8-bit RGBA pixels.
+///
+/// Raises `DecodeError` for data that is truncated, malformed or over the
+/// limits, and `Unsupported` for a process, sample precision, component count,
+/// sampling ratio or color transform it does not implement.
 pub fn JpegDecoder::decode(
   self : JpegDecoder,
   data : Bytes,
@@ -395,6 +408,7 @@ pub fn JpegDecoder::decode(
 }
 
 ///|
+/// The format read: `Jpeg`.
 pub impl @decode.ImageDecoder for JpegDecoder with fn format(_self) {
   Jpeg
 }
