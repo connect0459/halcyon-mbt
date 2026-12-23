@@ -15,11 +15,11 @@ pub suberror LoadError {
 ///|
 /// Loads images by URL through a memory cache, a disk store and a fetcher, in
 /// that order, and decodes and processes them on the way.
-pub struct ImagePipeline {
-  priv fetcher : &@source.Fetcher
-  priv disk : &@source.DiskStore
-  priv memory : @cache.MemoryCache
-  priv decoders : Array[&@decode.ImageDecoder]
+struct ImagePipeline {
+  fetcher : &@source.Fetcher
+  disk : &@source.DiskStore
+  memory : @cache.MemoryCache
+  decoders : Array[&@decode.ImageDecoder]
 }
 
 ///|

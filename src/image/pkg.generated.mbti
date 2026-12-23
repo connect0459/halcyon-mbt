@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "connect0459/halcyon/image"
 
 import {
@@ -24,9 +24,7 @@ pub(all) enum ImageFormat {
 pub impl Show for ImageFormat
 
 #derive(Eq, Hash, @debug.Debug)
-pub struct ImageKey {
-  // private fields
-}
+type ImageKey
 pub fn ImageKey::new(String, String) -> Self
 pub fn ImageKey::of_source(String) -> Self
 pub fn ImageKey::processor_id(Self) -> String
@@ -34,9 +32,7 @@ pub fn ImageKey::source(Self) -> String
 pub impl Show for ImageKey
 
 #derive(Eq, @debug.Debug)
-pub struct PixelBuffer {
-  // private fields
-}
+type PixelBuffer
 pub fn PixelBuffer::byte_size(Self) -> Int32
 pub fn PixelBuffer::data(Self) -> Bytes
 pub fn PixelBuffer::height(Self) -> Int32
@@ -45,9 +41,7 @@ pub fn PixelBuffer::pixel(Self, Int32, Int32) -> Rgba?
 pub fn PixelBuffer::width(Self) -> Int32
 
 #derive(Eq, @debug.Debug)
-pub struct Rgba {
-  // private fields
-}
+type Rgba
 pub fn Rgba::a(Self) -> Int32
 pub fn Rgba::b(Self) -> Int32
 pub fn Rgba::g(Self) -> Int32

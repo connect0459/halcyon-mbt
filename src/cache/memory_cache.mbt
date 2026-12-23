@@ -12,13 +12,13 @@ priv struct Entry {
 /// When the total size passes the bound, the entry used least recently is
 /// dropped first. An entry can also expire after a time to live, measured by
 /// the clock the cache was built with.
-pub struct MemoryCache {
-  priv clock : &Clock
-  priv max_cost : Int32
-  priv ttl_millis : Int64?
-  priv entries : Map[@image.ImageKey, Entry]
-  priv mut total_cost : Int32
-  priv mut tick : Int32
+struct MemoryCache {
+  clock : &Clock
+  max_cost : Int32
+  ttl_millis : Int64?
+  entries : Map[@image.ImageKey, Entry]
+  mut total_cost : Int32
+  mut tick : Int32
 }
 
 ///|

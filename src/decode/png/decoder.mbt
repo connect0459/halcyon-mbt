@@ -4,8 +4,8 @@
 /// It reads every color type and bit depth, Adam7 interlacing, palettes and
 /// `tRNS` transparency. Gamma, color profiles and other ancillary chunks are
 /// ignored.
-pub struct PngDecoder {
-  priv limits : @decode.DecodeLimits
+struct PngDecoder {
+  limits : @decode.DecodeLimits
 }
 
 ///|

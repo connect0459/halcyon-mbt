@@ -1,10 +1,10 @@
 ///|
 /// A processor that cuts out a rectangle.
-pub struct Crop {
-  priv x : Int32
-  priv y : Int32
-  priv width : Int32
-  priv height : Int32
+struct Crop {
+  x : Int32
+  y : Int32
+  width : Int32
+  height : Int32
 }
 
 ///|

@@ -17,10 +17,10 @@ pub(all) suberror ImageError {
 /// Every buffer has positive dimensions and exactly the bytes they imply, so
 /// code holding one never has to check either.
 #derive(Eq, Debug)
-pub struct PixelBuffer {
-  priv width : Int32
-  priv height : Int32
-  priv data : Bytes
+struct PixelBuffer {
+  width : Int32
+  height : Int32
+  data : Bytes
 }
 
 ///|

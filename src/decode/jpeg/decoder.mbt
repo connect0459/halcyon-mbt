@@ -5,8 +5,8 @@
 /// or RGB samples. Anything else, such as arithmetic coding, lossless or
 /// hierarchical processes, 12-bit samples or four components, is refused as
 /// `Unsupported`.
-pub struct JpegDecoder {
-  priv limits : @decode.DecodeLimits
+struct JpegDecoder {
+  limits : @decode.DecodeLimits
 }
 
 ///|

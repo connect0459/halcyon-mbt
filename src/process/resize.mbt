@@ -3,9 +3,9 @@
 ///
 /// It samples the nearest source pixel, so it is fast and exact on flat colors
 /// but does not smooth. The aspect ratio is not preserved.
-pub struct Resize {
-  priv width : Int32
-  priv height : Int32
+struct Resize {
+  width : Int32
+  height : Int32
 }
 
 ///|
