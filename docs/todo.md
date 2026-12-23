@@ -12,7 +12,7 @@ Current state: **phase 4 complete** (no file system `DiskStore` on `js` yet).
 - **Test oracle**: expectations come from fixed fixtures under `testdata/`, produced by a reference decoder (libpng / libjpeg-turbo) by scripts under `tools/`. Each fixture records its provenance. The test suite never depends on another MoonBit codec at run time.
 - **JPEG comparison**: the reference configuration is libjpeg-turbo with the `islow` DCT, fancy upsampling, and no block smoothing. The decoder reproduces that arithmetic, so the allowed maximum per-channel difference is zero.
 - **Coverage goal**: every reachable line. Provably unreachable lines are documented.
-- **Asynchrony**: `Fetcher` and `DiskStore` use `async fn`, which compiles on all four backends. `moonbitlang/async` does not support `wasm-gc`, so asynchronous tests run on `js`, `wasm`, and `native`, and `wasm-gc` is checked for compilation only.
+- **Asynchrony**: `Fetcher` and `DiskStore` use `async fn`, which compiles on all four backends. `moonbitlang/core/async` does not support `wasm-gc`, so asynchronous tests run on `js`, `wasm`, and `native`, and `wasm-gc` is checked for compilation only.
 - **Naming**: module `connect0459/halcyon`, repository `halcyon-mbt`.
 
 ---
@@ -30,8 +30,8 @@ Each phase follows Red → Green → Refactor.
 
 ## Backlog
 
-- [ ] `DiskStore` for `js` (`moonbitlang/async/fs` does not support it)
-- [ ] HTTP and file system implementations for `wasm-gc` (blocked on `moonbitlang/async`)
+- [ ] `DiskStore` for `js` (`moonbitlang/core/async/fs` does not support it)
+- [ ] HTTP and file system implementations for `wasm-gc` (blocked on `moonbitlang/core/async`)
 
 ---
 
