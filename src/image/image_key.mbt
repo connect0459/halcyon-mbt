@@ -4,9 +4,9 @@
 /// The same source run through two processors is two keys, so a cache never
 /// hands back a resize where a crop was asked for.
 #derive(Eq, Hash, Debug)
-pub struct ImageKey {
-  priv source : String
-  priv processor_id : String
+struct ImageKey {
+  source : String
+  processor_id : String
 }
 
 ///|

@@ -56,8 +56,8 @@ pub fn detect_format(data : Bytes) -> @image.ImageFormat? {
 ///|
 /// What a decoder accepts, so that a small file cannot demand a huge
 /// allocation.
-pub struct DecodeLimits {
-  priv max_pixels : Int32
+struct DecodeLimits {
+  max_pixels : Int32
 }
 
 ///|

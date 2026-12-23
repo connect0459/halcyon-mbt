@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "connect0459/halcyon/source"
 
 import {
@@ -15,15 +15,11 @@ pub(all) suberror FetchError {
 }
 
 // Types and methods
-pub struct MemoryDiskStore {
-  // private fields
-}
+type MemoryDiskStore
 pub fn MemoryDiskStore::new() -> Self
 pub impl DiskStore for MemoryDiskStore
 
-pub struct MemoryFetcher {
-  // private fields
-}
+type MemoryFetcher
 pub fn MemoryFetcher::add(Self, String, Bytes) -> Unit
 pub fn MemoryFetcher::new() -> Self
 pub fn MemoryFetcher::request_count(Self) -> Int32

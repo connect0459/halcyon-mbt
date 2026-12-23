@@ -1,8 +1,8 @@
 ///|
 /// A processor that runs several in order, each on the output of the one
 /// before.
-pub struct Compose {
-  priv steps : Array[&ImageProcessor]
+struct Compose {
+  steps : Array[&ImageProcessor]
 }
 
 ///|

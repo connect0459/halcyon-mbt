@@ -13,8 +13,8 @@ pub(open) trait Clock {
 /// A clock that moves only when told to.
 ///
 /// Use it in tests to make a `MemoryCache` entry expire at a chosen moment.
-pub struct ManualClock {
-  priv mut now : Int64
+struct ManualClock {
+  mut now : Int64
 }
 
 ///|

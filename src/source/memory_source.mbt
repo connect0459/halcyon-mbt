@@ -1,9 +1,9 @@
 ///|
 /// A fetcher that serves bytes registered in memory, and counts its requests.
 /// Meant for tests.
-pub struct MemoryFetcher {
-  priv entries : Map[String, Bytes]
-  priv mut requests : Int32
+struct MemoryFetcher {
+  entries : Map[String, Bytes]
+  mut requests : Int32
 }
 
 ///|
@@ -40,8 +40,8 @@ pub impl Fetcher for MemoryFetcher with fn fetch(self, url) {
 
 ///|
 /// A disk store kept in memory, lost when the program ends. Meant for tests.
-pub struct MemoryDiskStore {
-  priv entries : Map[String, Bytes]
+struct MemoryDiskStore {
+  entries : Map[String, Bytes]
 }
 
 ///|

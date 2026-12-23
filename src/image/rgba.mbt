@@ -4,11 +4,11 @@
 /// The constructor does not check the range; only the colors read from a
 /// `PixelBuffer` are guaranteed to be within it.
 #derive(Eq, Debug)
-pub struct Rgba {
-  priv r : Int32
-  priv g : Int32
-  priv b : Int32
-  priv a : Int32
+struct Rgba {
+  r : Int32
+  g : Int32
+  b : Int32
+  a : Int32
 }
 
 ///|

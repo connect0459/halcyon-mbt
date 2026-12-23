@@ -1,7 +1,7 @@
 ///|
 /// A fetcher that reads a location over HTTP with a GET, following redirects.
-pub struct HttpFetcher {
-  priv max_redirects : Int32
+struct HttpFetcher {
+  max_redirects : Int32
 }
 
 ///|

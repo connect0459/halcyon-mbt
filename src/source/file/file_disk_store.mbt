@@ -7,8 +7,8 @@
 ///
 /// Keys are not checked beyond that: `.` and `..` name directories, and a key
 /// ending in `.part` can collide with the temporary file of another key.
-pub struct FileDiskStore {
-  priv directory : String
+struct FileDiskStore {
+  directory : String
 }
 
 ///|
