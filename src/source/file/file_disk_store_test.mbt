@@ -1,7 +1,7 @@
 ///|
 async fn with_directory(body : async (String) -> Unit) -> Unit {
   let dir = @fs.tmpdir(prefix="halcyon-file-store")
-  defer @fs.rmdir(dir, recursive=true, allow_missing=true)
+  defer @fs.remove(dir, recursive=true, allow_missing=true)
   body(dir)
 }
 

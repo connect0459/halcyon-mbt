@@ -8,5 +8,5 @@ import {
 
 import {
   "connect0459/halcyon/decode/png",
-  "moonbitlang/async",
+  "moonbitlang/core/async",
 } for "test"

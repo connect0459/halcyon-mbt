@@ -2,10 +2,10 @@
 async fn with_server(body : async (String) -> Unit) -> Unit {
   @async.with_task_group(async fn(group) {
     let server = @http.Server(@socket.Addr::parse("127.0.0.1:0"))
-    let port = server.addr.port()
+    let port = server.local_addr().port
     group.spawn_bg(no_wait=true, async fn() {
       defer server.close()
-      server.run_forever(async fn(request, _body, conn) {
+      server.run_forever(async fn(request, conn) {
         match request.path {
           "/image" => {
             conn.send_response(200, "OK", extra_headers={

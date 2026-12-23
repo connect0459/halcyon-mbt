@@ -70,7 +70,7 @@ Raw bytes on disk are shared by every processor; the memory cache keeps one entr
 
 - The pure API is tested on the `js`, `wasm`, `wasm-gc`, and `native` backends.
 - While the major version is `0`, a minor release may contain breaking changes to the public API.
-- Backend support for `HttpFetcher` and `FileDiskStore` follows `moonbitlang/async`; see [docs/todo.md](https://github.com/connect0459/halcyon-mbt/blob/main/docs/todo.md).
+- Backend support for `HttpFetcher` and `FileDiskStore` follows `moonbitlang/core/async`; see [docs/todo.md](https://github.com/connect0459/halcyon-mbt/blob/main/docs/todo.md).
 
 ## Documentation
 

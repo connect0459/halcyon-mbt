@@ -10,4 +10,4 @@ A `DiskStore` that keeps raw image bytes as files in a directory.
 - Writes go to a temporary file that is renamed into place, so a reader never sees a partial file.
 - Removing a missing key is a no-op.
 
-Available on `native` and `wasm`, the targets supported by `moonbitlang/async/fs`. The package is empty on `js` and `wasm-gc`.
+Available on `native` and `wasm`, the targets supported by `moonbitlang/core/async/fs`. The package is empty on `js` and `wasm-gc`.
