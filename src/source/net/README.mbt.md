@@ -1,6 +1,6 @@
 # connect0459/halcyon/source/net
 
-A `Fetcher` that retrieves images over HTTP(S) with `moonbitlang/async/http`.
+A `Fetcher` that retrieves images over HTTP(S) with `moonbitlang/core/async/http`.
 
 | Item | Purpose |
 | :--- | :--- |

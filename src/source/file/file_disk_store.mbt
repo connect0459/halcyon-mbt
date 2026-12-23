@@ -69,7 +69,7 @@ fn FileDiskStore::path(self : FileDiskStore, key : String) -> String {
 pub impl @source.DiskStore for FileDiskStore with fn read(self, key) {
   let path = self.path(key)
   if @fs.exists(path) {
-    Some(@fs.read_file(path).binary())
+    Some(@fs.read_binary(path))
   } else {
     None
   }
@@ -79,10 +79,10 @@ pub impl @source.DiskStore for FileDiskStore with fn read(self, key) {
 /// Write the file through a temporary name and rename it into place, so a
 /// reader never sees a half-written file.
 pub impl @source.DiskStore for FileDiskStore with fn write(self, key, data) {
-  @fs.mkdir(self.directory, recursive=true, allow_exist=true)
+  @fs.mkdir(self.directory, recursive=true, allow_existing=true)
   let path = self.path(key)
   let staging = path + ".part"
-  @fs.write_file(staging, data)
+  @fs.write_binary(staging, data)
   @fs.rename(staging, path, replace=true)
 }
 

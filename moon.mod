@@ -13,7 +13,3 @@ keywords = [ "image", "png", "jpeg", "decoder", "cache" ]
 description = "An image loading, decoding, processing, and caching library for MoonBit"
 
 source = "src"
-
-import {
-  "moonbitlang/async@0.22.11",
-}

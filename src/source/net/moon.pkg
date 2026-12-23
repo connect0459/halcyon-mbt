@@ -1,11 +1,11 @@
 import {
   "connect0459/halcyon/source",
-  "moonbitlang/async",
-  "moonbitlang/async/http",
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/http",
 }
 
 import {
-  "moonbitlang/async/socket",
+  "moonbitlang/core/async/socket",
 } for "test"
 
 options(

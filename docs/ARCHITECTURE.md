@@ -63,7 +63,7 @@ Each package's role is listed in the package graph in section 2. Cross-cutting d
 
 #### 3.2.1. Layer boundaries
 
-- `source` defines `Fetcher` and `DiskStore` as `async fn` traits, with in-memory implementations only. HTTP and file system implementations are separate packages (`source/net`, `source/file`) whose files are restricted to the targets the underlying library supports, so the core stays pure and compiles on all four backends. `moonbitlang/async` does not support `wasm-gc`, so asynchronous tests run on `js`, `wasm`, and `native`.
+- `source` defines `Fetcher` and `DiskStore` as `async fn` traits, with in-memory implementations only. HTTP and file system implementations are separate packages (`source/net`, `source/file`) whose files are restricted to the targets the underlying library supports, so the core stays pure and compiles on all four backends. `moonbitlang/core/async` does not support `wasm-gc`, so asynchronous tests run on `js`, `wasm`, and `native`.
 - `pipeline` depends on abstractions, never on a concrete decoder or store.
 - Time is injected through a `Clock` abstraction so cache expiry is testable without sleeping.
 
@@ -84,7 +84,7 @@ Each package's role is listed in the package graph in section 2. Cross-cutting d
 ## 5. External Integrations / APIs
 
 - **HTTP servers**: `HttpFetcher` (`src/source/net`) fetches image data on `native`, `wasm` and `js`.
-- **`moonbitlang/async`**: the asynchronous runtime behind the `Fetcher` and `DiskStore` traits. It does not support `wasm-gc`.
+- **`moonbitlang/core/async`**: the asynchronous runtime behind the `Fetcher` and `DiskStore` traits. It does not support `wasm-gc`.
 - **Reference decoders (test time only)**: libpng and libjpeg-turbo produce the fixtures under `testdata/` through scripts in `tools/`. The test suite never depends on them or on another MoonBit codec at run time.
 
 ## 6. Deployment & Infrastructure
