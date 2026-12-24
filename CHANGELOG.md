@@ -30,7 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **breaking**: when a file operation fails, `FileDiskStore` raises, and `ImagePipeline::load` passes through, `OsError(kind, raw_code~, context~)` from `moonbitlang/core/async/os_error` in place of `OSError(code, context~)` from `moonbitlang/async/os_error`; callers that match on the old error must match on the new one (#13)
 - **toolchain**: the module uses `moonbitlang/core/async` in place of `moonbitlang/async` 0.22.11 and has no external dependencies; signatures are unchanged, but the toolchain must ship `async` in its core library (#13)
-- **note**: applications should run `HttpFetcher` and `FileDiskStore` on `moonbitlang/core/async`; using them from an application that stays on `moonbitlang/async` is not tested
+- **note**: an application that stays on `moonbitlang/async` can still call `HttpFetcher` and `FileDiskStore` on `native` and `wasm`; only code that matches on the file error type has to change
 
 ### Miscellaneous
 
