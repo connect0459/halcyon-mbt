@@ -22,6 +22,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-24
+
+### Changed
+
+#### Async runtime (`connect0459/halcyon/source/net`, `connect0459/halcyon/source/file`, `connect0459/halcyon/pipeline`)
+
+- **breaking**: when a file operation fails, `FileDiskStore` raises, and `ImagePipeline::load` passes through, `OsError(kind, raw_code~, context~)` from `moonbitlang/core/async/os_error` in place of `OSError(code, context~)` from `moonbitlang/async/os_error`; callers that match on the old error must match on the new one (#13)
+- **toolchain**: the module uses `moonbitlang/core/async` in place of `moonbitlang/async` 0.22.11 and has no external dependencies; signatures are unchanged, but the toolchain must ship `async` in its core library (#13)
+- **note**: applications should run `HttpFetcher` and `FileDiskStore` on `moonbitlang/core/async`; using them from an application that stays on `moonbitlang/async` is not tested
+
+### Miscellaneous
+
+- **docs**: add docstrings to the public API, restructure `ARCHITECTURE.md` to the architecture.md template, and update the agent instructions and the todo document (#5, #6, #7, #8)
+- **refactor**: declare the types that hide all their fields as abstract types, which clears a warning that the current toolchain reports when the module is built directly and that fails `moon check --deny-warn`; they expose the type name only, as before (#11)
+- **ci**: bump `softprops/action-gh-release` from 3.0.4 to 3.0.5 and `hustcer/setup-moonbit` from 1.26 to 1.27, and fail the CI gate on any result other than success or skipped (#9, #10, #12)
+- **note**: the sources are written for the current toolchain (`moon` 0.1.20261218), which CI installs as `latest`; older toolchains are not covered and may fail to build them
+
 ## [0.1.0] - 2026-12-06
 
 ### Added
@@ -35,5 +52,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `source/file`: `FileDiskStore` (`native`, `wasm`)
 - The root package re-exporting the pure, all-backend API
 
-[Unreleased]: <https://github.com/connect0459/halcyon-mbt/compare/v0.1.0...HEAD>
+---
+
+[Unreleased]: <https://github.com/connect0459/halcyon-mbt/compare/v0.2.0...HEAD>
+[0.2.0]: <https://github.com/connect0459/halcyon-mbt/compare/v0.1.0...v0.2.0>
 [0.1.0]: <https://github.com/connect0459/halcyon-mbt/releases/tag/v0.1.0>
