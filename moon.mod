@@ -2,7 +2,7 @@ name = "connect0459/halcyon"
 
 version = "0.2.0"
 
-readme = "README.mbt.md"
+readme = "README.md"
 
 repository = "https://github.com/connect0459/halcyon-mbt"
 

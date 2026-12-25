@@ -22,3 +22,18 @@ A PNG decoder written in MoonBit with no codec dependency. The output is always 
 ## Verification
 
 The test suite decodes every image of PngSuite and compares the result with libpng. See `testdata/png/README.md`.
+
+## Example
+
+```mbt check
+///|
+let red_pixel_png : Bytes = b"\x89\x50\x4e\x47\x0d\x0a\x1a\x0a\x00\x00\x00\x0d\x49\x48\x44\x52\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00\x00\x00\x1f\x15\xc4\x89\x00\x00\x00\x0d\x49\x44\x41\x54\x78\x9c\x63\xf8\xcf\xc0\xf0\x1f\x00\x05\x00\x01\xff\x89\x99\x3d\x1d\x00\x00\x00\x00\x49\x45\x4e\x44\xae\x42\x60\x82"
+
+///|
+test "decoding a PNG into RGBA pixels" {
+  let image = @png.PngDecoder::new().decode(red_pixel_png)
+  assert_eq(image.width(), 1)
+  assert_eq(image.height(), 1)
+  assert_eq(image.data(), b"\xff\x00\x00\xff")
+}
+```

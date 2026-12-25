@@ -13,4 +13,20 @@ A `Fetcher` that retrieves images over HTTP(S) with `moonbitlang/core/async/http
 | 404 | `FetchError::NotFound(url)` |
 | anything else, or a connection failure | `FetchError::Failed(reason)` |
 
-Available on `native`, `wasm`, and `js`. The package is empty on `wasm-gc`. Tests start a local server and therefore run on `native` and `wasm` only.
+Available on `native`, `wasm`, and `js`. The package is empty on `wasm-gc`. The tests that start a local server run on `native` and `wasm` only.
+
+## Example
+
+```mbt check
+///|
+#cfg(any(target="native", target="wasm", target="js"))
+async test "a URL that cannot be requested is reported as a failure" {
+  let fetcher = @net.HttpFetcher::new(max_redirects=2)
+  try @source.Fetcher::fetch(fetcher, "ftp://example.com/a.png") catch {
+    @source.FetchError::Failed(_) => ()
+    error => fail("unexpected error: \{repr(error)}")
+  } noraise {
+    _ => fail("only HTTP(S) URLs can be fetched")
+  }
+}
+```
