@@ -13,7 +13,7 @@ A `Fetcher` that retrieves images over HTTP(S) with `moonbitlang/core/async/http
 | 404 | `FetchError::NotFound(url)` |
 | anything else, or a connection failure | `FetchError::Failed(reason)` |
 
-Available on `native`, `wasm`, and `js`. The package is empty on `wasm-gc`. Tests start a local server and therefore run on `native` and `wasm` only.
+Available on `native`, `wasm`, and `js`. The package is empty on `wasm-gc`. The tests that start a local server run on `native` and `wasm` only.
 
 ## Example
 
