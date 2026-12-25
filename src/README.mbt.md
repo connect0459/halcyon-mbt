@@ -33,10 +33,11 @@ moon add connect0459/halcyon
 Then declare the packages you need in your `moon.pkg`:
 
 ```mbt nocheck
+///|
 import {
-  "connect0459/halcyon",                  // pure API: types, decoders, processors, caches, pipeline
-  "connect0459/halcyon/source/net",       // HttpFetcher
-  "connect0459/halcyon/source/file",      // FileDiskStore
+  "connect0459/halcyon", // pure API: types, decoders, processors, caches, pipeline
+  "connect0459/halcyon/source/net", // HttpFetcher
+  "connect0459/halcyon/source/file", // FileDiskStore
 }
 ```
 
@@ -65,6 +66,29 @@ async fn load_thumbnail() -> @halcyon.PixelBuffer {
 ```
 
 Raw bytes on disk are shared by every processor; the memory cache keeps one entry per URL and processor identifier. Cached images expire after `ttl_millis`, measured with the given `Clock`.
+
+`MemoryFetcher` and `MemoryDiskStore` run the same pipeline without network or file access:
+
+```mbt check
+///|
+let readme_png : Bytes = b"\x89\x50\x4e\x47\x0d\x0a\x1a\x0a\x00\x00\x00\x0d\x49\x48\x44\x52\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00\x00\x00\x1f\x15\xc4\x89\x00\x00\x00\x0d\x49\x44\x41\x54\x78\x9c\x63\xf8\xcf\xc0\xf0\x1f\x00\x05\x00\x01\xff\x89\x99\x3d\x1d\x00\x00\x00\x00\x49\x45\x4e\x44\xae\x42\x60\x82"
+
+///|
+async test "loading a resized image from memory" {
+  let url = "https://example.com/red.png"
+  let fetcher = @halcyon.MemoryFetcher::new()
+  fetcher.add(url, readme_png)
+  let pipeline = @halcyon.ImagePipeline::new(
+    fetcher,
+    @halcyon.MemoryDiskStore::new(),
+    @halcyon.MemoryCache::new(@halcyon.ManualClock::new(0L), 1024),
+    [@halcyon.PngDecoder::new()],
+  )
+  let image = pipeline.load(url, processor=@halcyon.Resize::new(2, 2))
+  assert_eq(image.width(), 2)
+  assert_eq(image.height(), 2)
+}
+```
 
 ## Compatibility
 
