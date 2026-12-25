@@ -11,3 +11,20 @@ A `DiskStore` that keeps raw image bytes as files in a directory.
 - Removing a missing key is a no-op.
 
 Available on `native` and `wasm`, the targets supported by `moonbitlang/core/async/fs`. The package is empty on `js` and `wasm-gc`.
+
+## Example
+
+```mbt check
+///|
+#cfg(any(target="native", target="wasm"))
+async test "keeping bytes in a directory" {
+  let directory = @fs.tmpdir(prefix="halcyon-readme")
+  defer @fs.remove(directory, recursive=true, allow_missing=true)
+  let store = @file.FileDiskStore::new(directory)
+  let key = "https://example.com/a.png"
+  @source.DiskStore::write(store, key, b"abc")
+  assert_eq(@source.DiskStore::read(store, key), Some(b"abc"))
+  @source.DiskStore::remove(store, key)
+  assert_eq(@source.DiskStore::read(store, key), None)
+}
+```

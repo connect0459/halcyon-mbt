@@ -21,3 +21,23 @@ Decoding is arithmetically identical to libjpeg-turbo configured with the accura
 ## Usage
 
 `JpegDecoder::new(limits?)` creates a decoder. `JpegDecoder::decode(bytes)` returns a `PixelBuffer` or raises `DecodeError`. Pixel limits are checked from the frame header, before coefficient memory is allocated.
+
+## Example
+
+```mbt check
+///|
+let gray_pixel_jpeg : Bytes = b"\xff\xd8\xff\xdb\x00\x43\x00" +
+  Bytes::make(64, b'\x01') +
+  b"\xff\xc0\x00\x0b\x08\x00\x01\x00\x01\x01\x01\x11\x00" +
+  b"\xff\xc4\x00\x14\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00" +
+  b"\xff\xc4\x00\x14\x10\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00" +
+  b"\xff\xda\x00\x08\x01\x01\x00\x00\x3f\x00\x3f\xff\xd9"
+
+///|
+test "decoding a grayscale JPEG into opaque RGBA pixels" {
+  let image = @jpeg.JpegDecoder::new().decode(gray_pixel_jpeg)
+  assert_eq(image.width(), 1)
+  assert_eq(image.height(), 1)
+  assert_eq(image.data(), b"\x80\x80\x80\xff")
+}
+```
